@@ -137,3 +137,38 @@ python -m src.main
 ```
 
 Para encerrar o sistema a qualquer momento pelo menu principal, digite **`0`** e pressione **`Enter`**.
+
+---
+
+## Testes após Alterações
+
+Para manter o código sincronizado entre a equipe e validar modificações antes ou depois de enviá-las ao repositório:
+
+### 1. Alterações feitas localmente (no computador)
+- **Código Python (`src/`):** salve o arquivo (`Ctrl + S`), encerre o programa caso esteja aberto (`0` ou `Ctrl + C`) e execute novamente:
+  ```bash
+  python -m src.main
+  ```
+- **Scripts SQL (`sql/`):** reaplique os arquivos no PostgreSQL antes de rodar a aplicação:
+  ```bash
+  psql -U postgres -d oficina_bd -f sql/01_schema.sql
+  psql -U postgres -d oficina_bd -f sql/02_seed.sql
+  ```
+- **Envio para o GitHub:** após validar o funcionamento localmente, registre e envie as mudanças:
+  ```bash
+  git add .
+  git commit -m "Descreva brevemente a alteracao realizada"
+  git push
+  ```
+
+### 2. Alterações feitas no GitHub (ou por outros colaboradores)
+Antes de testar ou continuar editando no seu computador, baixe a versão mais recente do repositório:
+
+```bash
+git pull
+```
+
+Em seguida, execute o procedimento correspondente aos arquivos atualizados:
+- **Mudanças em `src/`:** rode `python -m src.main`.
+- **Mudanças em `sql/`:** reaplique `01_schema.sql` e `02_seed.sql` via `psql` antes de executar o sistema.
+- **Mudanças em `requirements.txt`:** atualize o ambiente virtual com `pip install -r requirements.txt`.
