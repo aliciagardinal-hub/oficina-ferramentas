@@ -1,4 +1,5 @@
-# Sistema de Controle de Ferramentas — Projeto Final TBDES
+# Sistema de Controle de Ferramentas
+# Projeto Final TBDES
 
 Aplicação de linha de comando (CLI) desenvolvida em **Python** e **PostgreSQL** para gerenciar o inventário, a localização atual (Oficina, Box, Maletas), o estado de conservação (`Padrao` ou `Danificada`) e o histórico de movimentações das ferramentas de uma oficina de competição.
 
