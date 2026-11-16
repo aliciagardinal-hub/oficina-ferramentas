@@ -1,5 +1,3 @@
---Dados Iniciais
-
 INSERT INTO local (nome_local) VALUES
     ('Oficina'),
     ('Maleta Box'),
