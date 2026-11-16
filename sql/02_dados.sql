@@ -1,3 +1,6 @@
+
+TRUNCATE TABLE historico_movimentacao, ferramenta, local RESTART IDENTITY CASCADE;
+
 INSERT INTO local (nome_local) VALUES
     ('Oficina'),
     ('Maleta Box'),
