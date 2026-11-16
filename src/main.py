@@ -4,7 +4,7 @@ from src.repository import OficinaRepository
 def exibir_menu():
     print("\n" + "=" * 70)
     print("  SISTEMA DE CONTROLE DE FERRAMENTAS")
-    print("=" * 50)
+    print("=" * 70)
     print("1. Listar inventario completo de ferramentas")
     print("2. Consultar ferramentas por local")
     print("3. Listar ferramentas danificadas")
