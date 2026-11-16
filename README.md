@@ -19,8 +19,8 @@ Aplicação de linha de comando (CLI) desenvolvida em **Python** e **PostgreSQL*
 ```
 oficina-ferramentas/
 ├── sql/
-│   ├── 01_schema.sql      # Criação das tabelas, restrições e índices
-│   └── 02_seed.sql        # Dados iniciais para testes (locais, ferramentas e histórico)
+│   ├── 01_tabelas.sql      # Criação das tabelas, restrições e índices
+│   └── 02_dados.sql        # Dados iniciais para testes (locais, ferramentas e histórico)
 ├── src/
 │   ├── database.py        # Gerenciamento de conexão com o PostgreSQL via .env
 │   ├── repository.py      # Camada de acesso a dados, consultas SQL e transações
@@ -122,8 +122,8 @@ No terminal, crie o banco `oficina_bd` e execute os scripts de estrutura e carga
 
 ```
 psql -U postgres -c "CREATE DATABASE oficina_bd;"
-psql -U postgres -d oficina_bd -f sql/01_schema.sql
-psql -U postgres -d oficina_bd -f sql/02_seed.sql
+psql -U postgres -d oficina_bd -f sql/01_tabelas.sql
+psql -U postgres -d oficina_bd -f sql/02_dados.sql
 
 ```
 
@@ -151,8 +151,8 @@ Para manter o código sincronizado entre a equipe e validar modificações antes
   ```
 - **Scripts SQL (`sql/`):** reaplique os arquivos no PostgreSQL antes de rodar a aplicação:
   ```bash
-  psql -U postgres -d oficina_bd -f sql/01_schema.sql
-  psql -U postgres -d oficina_bd -f sql/02_seed.sql
+  psql -U postgres -d oficina_bd -f sql/01_tabelas.sql
+  psql -U postgres -d oficina_bd -f sql/02_dados.sql
   ```
 - **Envio para o GitHub:** após validar o funcionamento localmente, registre e envie as mudanças:
   ```bash
