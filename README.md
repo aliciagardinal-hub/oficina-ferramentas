@@ -1,18 +1,18 @@
-# Sistema de Controle de Ferramentas — Projeto SAE
+# Sistema de Controle de Ferramentas — Projeto Final TBDES
 
-Aplicação de linha de comando (CLI) desenvolvida em **Python** e **PostgreSQL** para gerenciar o inventário, a localização física, o estado de conservação (`Padrao` ou `Danificada`) e o histórico de movimentações das ferramentas de uma oficina de projeto SAE (Baja / Fórmula).
+Aplicação de linha de comando (CLI) desenvolvida em **Python** e **PostgreSQL** para gerenciar o inventário, a localização atual (Oficina, Box, Maletas), o estado de conservação (`Padrao` ou `Danificada`) e o histórico de movimentações das ferramentas de uma oficina de competição.
 
 ## Funcionalidades
 
-* **Inventário Geral e Filtrado:** Listagem completa de ferramentas ou filtragem por local específico (Oficina, Caixas de Ferramentas, Box de Competição) e por estado de conservação (`Padrao` ou `Danificada`).
+* **Inventário:** Listagem completa de ferramentas ou filtragem por local específico (Oficina, Caixas de Ferramentas, Box de Competição) e por estado de conservação (`Padrao` ou `Danificada`).
 
-* **Rastreabilidade e Movimentação:** Transferência de ferramentas entre locais com registro automático de origem, destino, data/hora e responsável pela movimentação em transação única.
+* **Rastreabilidade:** Transferência de ferramentas entre locais com registro automático de origem, destino, data/hora e responsável pela movimentação em transação única.
 
 * **Controle de Conservação:** Atualização rápida do estado das ferramentas para identificação de equipamentos que necessitam de manutenção ou reposição.
 
-* **Cadastro Dinâmico:** Inclusão de novos locais de armazenamento e novas ferramentas (com registro automático de entrada inicial no histórico).
+* **Cadastro Dinâmico:** Inclusão de novos locais de armazenamento e novas ferramentas (com registro automático no histórico).
 
-* **Auditoria de Histórico:** Consulta completa ou por ferramenta de todas as movimentações realizadas.
+* **Consulta de Histórico:** Consulta completa ou por ferramenta de todas as movimentações realizadas.
 
 ## Estrutura do Projeto
 
@@ -32,14 +32,6 @@ oficina-ferramentas/
 
 ```
 
-## Modelo Relacional
-
-* **`local`**: Armazena os pontos físicos onde as ferramentas podem estar (`id_local`, `nome_local`).
-
-* **`ferramenta`**: Cadastro dos equipamentos (`id_ferramenta`, `nome`, `categoria`, `estado`, `id_local`).
-
-* **`historico_movimentacao`**: Log de auditoria de todas as transferências (`id_movimentacao`, `id_ferramenta`, `id_local_origem`, `id_local_destino`, `data_movimentacao`, `responsavel`).
-
 ## Pré-requisitos
 
 Para executar o projeto localmente, certifique-se de ter instalados:
@@ -49,6 +41,8 @@ Para executar o projeto localmente, certifique-se de ter instalados:
 * **PostgreSQL** - usado 18.7 (com o serviço ativo e o utilitário `psql` acessível no terminal)
 
 * **Git** usado 2.56.1
+
+O sistema operacional recomendado, no qual o projeto foi desenvolvido, é o Windows 11.
 
 ## Passo a Passo para Instalação e Execução
 
@@ -62,22 +56,12 @@ cd oficina-ferramentas
 
 ### 2. Criar e ativar o ambiente virtual (`venv`)
 
-* **No Windows (CMD / PowerShell):**
-
   ```
   python -m venv venv
   venv\Scripts\activate
   
   ```
-
-* **No Linux / macOS:**
-
-  ```
-  python3 -m venv venv
-  source venv/bin/activate
   
-  ```
-
 ### 3. Instalar as dependências
 
 ```
@@ -89,23 +73,14 @@ pip install -r requirements.txt
 
 ### 4. Configurar as variáveis de ambiente (`.env`)
 
-O arquivo `.env` contém credenciais locais e não é versionado no GitHub. Crie uma cópia do arquivo de exemplo e preencha com a senha do seu PostgreSQL local:
-
-* **No Windows:**
+O arquivo `.env` contém credenciais como a senha do PostgreSQL e não estão no repositório. Crie uma cópia do arquivo de exemplo e preencha com sua senha local:
 
   ```
   copy .env.example .env
   
   ```
 
-* **No Linux / macOS:**
-
-  ```
-  cp .env.example .env
-  
-  ```
-
-Abra o arquivo `.env` gerado, no bloco de notas por exemplo, e ajuste os valores conforme o seu ambiente:
+Abra o arquivo `.env` gerado, no bloco de notas por exemplo, e ajuste os valores:
 
 ```
 DB_HOST=localhost
@@ -157,12 +132,12 @@ Para manter o código sincronizado entre a equipe e validar modificações antes
 - **Envio para o GitHub:** após validar o funcionamento localmente, registre e envie as mudanças:
   ```bash
   git add .
-  git commit -m "Descreva brevemente a alteracao realizada"
+  git commit -m "Descreva a alteracao"
   git push
   ```
 
-### 2. Alterações feitas no GitHub (ou por outros colaboradores)
-Antes de testar ou continuar editando no seu computador, baixe a versão mais recente do repositório:
+### 2. Alterações feitas no GitHub por você ou outros colaboradores
+Baixe a versão mais recente do repositório:
 
 ```bash
 git pull
@@ -170,5 +145,5 @@ git pull
 
 Em seguida, execute o procedimento correspondente aos arquivos atualizados:
 - **Mudanças em `src/`:** rode `python -m src.main`.
-- **Mudanças em `sql/`:** reaplique `01_schema.sql` e `02_seed.sql` via `psql` antes de executar o sistema.
+- **Mudanças em `sql/`:** reaplique `01_tabelas.sql` e `02_dados.sql` via `psql` antes de executar o sistema.
 - **Mudanças em `requirements.txt`:** atualize o ambiente virtual com `pip install -r requirements.txt`.
