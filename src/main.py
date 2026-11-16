@@ -2,11 +2,11 @@ from src.repository import OficinaRepository
 
 
 def exibir_menu():
-    print("\n" + "=" * 50)
-    print("  SISTEMA DE CONTROLE DE FERRAMENTAS - PROJETO SAE")
+    print("\n" + "=" * 70)
+    print("  SISTEMA DE CONTROLE DE FERRAMENTAS")
     print("=" * 50)
     print("1. Listar inventario completo de ferramentas")
-    print("2. Consultar ferramentas por local (Oficina / Caixas / Box)")
+    print("2. Consultar ferramentas por local")
     print("3. Listar ferramentas danificadas")
     print("4. Movimentar ferramenta entre locais")
     print("5. Atualizar estado de conservacao (Padrao / Danificada)")
@@ -14,7 +14,7 @@ def exibir_menu():
     print("7. Cadastrar novo local")
     print("8. Consultar historico de movimentacoes")
     print("0. Sair")
-    print("=" * 50)
+    print("=" * 70)
 
 
 def imprimir_ferramentas(ferramentas):
