@@ -87,15 +87,16 @@ class OficinaRepository:
             if not row:
                 raise ValueError("Ferramenta nao encontrada.")
 
-            id_local_origem, estado = row[0]
+            id_local_origem, estado = row
 
             if estado == "Danificada":
                 raise ValueError(
                     "Ferramenta danificada não pode ser movimentada. "
                     "Atualize o estado para Padrão antes."
                 )
+                
             if id_local_origem == id_local_destino:
-                raise ValueError("A ferramenta ja esta neste local.")
+                raise ValueError("A ferramenta já esta neste local.")
 
             cur.execute(
                 "UPDATE ferramenta SET id_local = %s WHERE id_ferramenta = %s;",
