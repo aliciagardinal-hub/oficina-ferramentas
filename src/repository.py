@@ -90,7 +90,10 @@ class OficinaRepository:
             id_local_origem, estado = row[0]
 
             if estado == "Danificada":
-                raise ValueError("Ferramenta danificada não pode ser movimentada." Atualize o estado para Padrao antes.")
+                raise ValueError(
+                    "Ferramenta danificada não pode ser movimentada. "
+                    "Atualize o estado para Padrão antes."
+                )
             if id_local_origem == id_local_destino:
                 raise ValueError("A ferramenta ja esta neste local.")
 
