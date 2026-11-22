@@ -80,14 +80,17 @@ class OficinaRepository:
     ):
         with get_connection() as conn, conn.cursor() as cur:
             cur.execute(
-                "SELECT id_local FROM ferramenta WHERE id_ferramenta = %s FOR UPDATE;",
+                "SELECT id_local, estado FROM ferramenta WHERE id_ferramenta = %s FOR UPDATE;",
                 (id_ferramenta,),
             )
             row = cur.fetchone()
             if not row:
                 raise ValueError("Ferramenta nao encontrada.")
 
-            id_local_origem = row[0]
+            id_local_origem, estado = row[0]
+
+            if estado == "Danificada":
+                raise ValueError("Ferramenta danificada não pode ser movimentada." Atualize o estado para Padrao antes.")
             if id_local_origem == id_local_destino:
                 raise ValueError("A ferramenta ja esta neste local.")
 
