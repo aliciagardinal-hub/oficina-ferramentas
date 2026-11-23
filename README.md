@@ -59,7 +59,8 @@ cd oficina-ferramentas
 
   ```
   python -m venv venv
-  venv\Scripts\activate
+  Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+  .\venv\Scripts\Activate.ps1
   
   ```
   
@@ -81,7 +82,7 @@ O arquivo `.env` contém credenciais como a senha do PostgreSQL e não estão no
   
   ```
 
-Abra o arquivo `.env` gerado, no bloco de notas por exemplo, e ajuste os valores:
+Abra o arquivo `.env` gerado, no bloco de notas por exemplo.
 
 ```
 DB_HOST=localhost
@@ -92,6 +93,8 @@ DB_PASSWORD=sua_senha_local_do_postgres
 
 ```
 
+Substitua sua_senha_local_do_postgres pela senha definida durante a instalação do PostgreSQL.
+
 ### 5. Criar o banco de dados e executar os scripts SQL
 
 No terminal, crie o banco `oficina_bd` e execute os scripts de estrutura e carga inicial:
@@ -100,6 +103,16 @@ No terminal, crie o banco `oficina_bd` e execute os scripts de estrutura e carga
 psql -U postgres -c "CREATE DATABASE oficina_bd;"
 psql -U postgres -d oficina_bd -f sql/01_tabelas.sql
 psql -U postgres -d oficina_bd -f sql/02_dados.sql
+
+```
+
+*(Caso o comando psql não seja reconhecido, utilize o caminho completo do executável psql.exe, localizado na pasta bin da instalação do PostgreSQL).*
+
+Exemplo de caminho no Windows:
+
+```
+
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -c "CREATE DATABASE oficina_bd;"
 
 ```
 
